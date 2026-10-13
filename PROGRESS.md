@@ -71,3 +71,31 @@ License: CC BY 4.0
 - Train the first ML baseline using training data
 - Use validation data for model selection
 - Reserve test data for final evaluation
+## Step 16 — URL Feature Extraction
+
+### Completed
+- Created reusable extract_url_features() in src/url_features.py
+- Extracted 14 numerical features directly from URL text
+- Added src/build_features.py to process the existing splits
+- Preserved row order and original labels
+- Verified output row counts and label counts match each input split
+- Feature extraction runs offline without opening websites
+
+### Generated Files
+- train_features.csv: 170,215 rows
+- validation_features.csv: 32,227 rows
+- test_features.csv: 32,928 rows
+
+### Label Mapping
+- 0 = phishing
+- 1 = legitimate
+- Label is the prediction target, not an input feature
+
+### Current Status
+- Features prepared; no model trained yet
+- Test features generated but not used for model selection
+
+### Next Task
+- Train the first ML baseline on training features
+- Evaluate on validation features
+- Keep the test set reserved for final evaluation
