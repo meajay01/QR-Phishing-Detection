@@ -131,3 +131,28 @@ License: CC BY 4.0
 ### Next Task
 - Load the saved model and predict an individual URL
 - Inspect model behavior and possible dataset shortcuts
+## Step 18 — Individual Prediction and Dataset Bias Audit
+
+### Completed
+- Added src/predict_url.py to load the saved ML model
+- Tested individual example URLs
+- Added src/audit_dataset.py to inspect training URL formats
+
+### Finding
+All 94,531 legitimate training URLs use HTTPS, start with www.,
+and have an empty path and no query string.
+
+Phishing training URLs contain more varied URL formats.
+This creates a risk of learning collection/format shortcuts.
+
+### Interpretation
+- Validation accuracy of 99.57% remains a measured result
+- It does not establish real-world phishing detection reliability
+- Domain-separated splitting does not eliminate format bias
+- Individual example URL predictions revealed generalization concerns
+- Model v1 is retained as an initial baseline, not a final detector
+
+### Next Task
+- Investigate a complementary dataset with broader legitimate URL formats
+- Audit its provenance, labels, duplicates and collection bias
+- Keep the existing test set reserved
