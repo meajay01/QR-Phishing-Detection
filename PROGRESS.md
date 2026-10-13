@@ -1,25 +1,23 @@
 
-# Project Development Progress
+## QR Scanner Development
 
-## Completed
-- Created project directory
-- Installed Python 3.12.10
-- Created Python virtual environment
-- Created project folder structure
-- Initialized Git repository
-- Connected private GitHub repository
+### Completed
+- Installed OpenCV
+- Decoded a UPI payment QR code
+- Extracted UPI ID, merchant name and other parameters
+- Integrated QR decoding and UPI parsing
 
-## Current Task
-- Setup project documentation
+### Working Files
+- src/qr_basics.py
+- src/upi_parser.py
+- src/payment_scanner.py
 
-## Next Task
-- Install QR processing libraries
-- Generate first QR code
-- Decode QR code using Python
+### Next Task
+- Identify website QR and UPI payment QR automatically
+- Add input validation and error handling
+- Prepare phishing URL datasets
+- Develop the first ML classification model
 
-## Development Rules
-- Test each module before integration
-- Record dataset sources and model results
-- Commit working code regularly
-- Keep large datasets and trained models backed up separately
-- Never claim unverified model accuracy
+### Current Limitation
+The system can decode QR codes but cannot yet
+determine whether a payment recipient is fraudulent.
