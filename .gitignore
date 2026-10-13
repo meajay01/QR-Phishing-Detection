@@ -1,0 +1,28 @@
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Datasets and trained models
+datasets/raw/*
+datasets/processed/*
+models/*
+
+# Keep directories in Git
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+!models/.gitkeep
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
