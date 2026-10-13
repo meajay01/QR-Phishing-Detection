@@ -1,0 +1,87 @@
+{
+  "evaluation_split": "validation",
+  "training_rows": 170215,
+  "validation_rows": 32227,
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "digit_count",
+    "dot_count",
+    "hyphen_count",
+    "at_count",
+    "question_count",
+    "ampersand_count",
+    "percent_count",
+    "uses_https",
+    "host_is_ip",
+    "has_userinfo"
+  ],
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": 20,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "sklearn_version": "1.9.1",
+  "training_seconds": 2.0661645000218414,
+  "majority_baseline_accuracy": 0.6268656716417911,
+  "accuracy": 0.9957178763148913,
+  "classification_report": {
+    "Phishing": {
+      "precision": 0.9987412939498196,
+      "recall": 0.9897713097713098,
+      "f1-score": 0.9942360705037173,
+      "support": 12025.0
+    },
+    "Legitimate": {
+      "precision": 0.993943870014771,
+      "recall": 0.9992574992574993,
+      "f1-score": 0.9965936018957346,
+      "support": 20202.0
+    },
+    "accuracy": 0.9957178763148913,
+    "macro avg": {
+      "precision": 0.9963425819822953,
+      "recall": 0.9945144045144045,
+      "f1-score": 0.9954148361997259,
+      "support": 32227.0
+    },
+    "weighted avg": {
+      "precision": 0.9957339535726248,
+      "recall": 0.9957178763148913,
+      "f1-score": 0.9957139260031909,
+      "support": 32227.0
+    }
+  },
+  "confusion_matrix_label_order": [
+    0,
+    1
+  ],
+  "confusion_matrix": [
+    [
+      11902,
+      123
+    ],
+    [
+      15,
+      20187
+    ]
+  ]
+}

@@ -99,3 +99,35 @@ License: CC BY 4.0
 - Train the first ML baseline on training features
 - Evaluate on validation features
 - Keep the test set reserved for final evaluation
+## Step 17 — Random Forest ML Baseline
+
+### Completed
+- Trained Random Forest on 170,215 URLs with 14 features
+- Parameters: 100 trees, max_depth=20, min_samples_leaf=2
+- random_state=42
+- Evaluated on 32,227 validation URLs
+- Saved model: models/random_forest_v1.joblib
+- Saved report: reports/ml_validation_v1.json
+
+### Validation Results
+- Accuracy: 99.57%
+- Phishing precision: 99.87%
+- Phishing recall: 98.98%
+- Phishing F1: 99.42%
+- Phishing detected: 11,902
+- Phishing missed: 123
+- Legitimate correctly classified: 20,187
+- False alarms: 15
+- Majority baseline accuracy: 62.69%
+- Training time on local machine: 2.07 seconds
+
+### Limitations
+- Results apply to this dataset's validation split
+- Real-world generalization is not established
+- Final test evaluation remains pending
+- DL and Hybrid models remain pending
+- UPI recipient fraud detection is not implemented
+
+### Next Task
+- Load the saved model and predict an individual URL
+- Inspect model behavior and possible dataset shortcuts
