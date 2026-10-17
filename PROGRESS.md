@@ -250,3 +250,32 @@ Created separate domain-group splits using random_state=42:
 
 Next: Train a separate Random Forest baseline on DeepURLBench
 training features and evaluate on its validation split only.
+
+## Step 20 — DeepURLBench Random Forest baseline completed
+
+- Training rows: 113,069; validation rows: 19,693.
+- Used 14 URL features.
+- Random Forest: 100 trees, max_depth=20,
+  min_samples_leaf=2, random_state=42.
+- Training time: 2.45 seconds.
+- Majority baseline validation accuracy: 0.8287.
+- Model validation accuracy: 0.8444.
+- Balanced accuracy: 0.6233.
+- Phishing precision: 0.5950.
+- Phishing recall: 0.2869.
+- Phishing F1: 0.3871.
+- Confusion matrix, label order [phishing, benign]:
+  [[968, 2406], [659, 15660]].
+- Model: models/deepurlbench_random_forest_v1.joblib.
+- Report: reports/deepurlbench_ml_validation_v1.json.
+
+Interpretation:
+The model missed 2,406 of 3,374 validation phishing URLs.
+Accuracy is only modestly above the majority baseline.
+This model is a comparison baseline, not deployment-ready.
+Results are not directly comparable with PhiUSIIL validation scores.
+No test-set model evaluation has been performed.
+
+Next:
+Develop a character-level URL deep-learning baseline using the
+same fixed DeepURLBench splits, then evaluate a hybrid approach.
