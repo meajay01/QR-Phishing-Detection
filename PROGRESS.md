@@ -317,3 +317,34 @@ Saved report: reports/deepurlbench_dl_validation_v1.json
 
 Next: Build and validate a hybrid RF + CNN score ensemble.
 Hybrid improvement is not guaranteed.
+## Step 22 — RF + CNN hybrid baseline completed
+
+- Combined phishing scores using fixed equal weights:
+  0.5 * RF score + 0.5 * CNN score.
+- Decision: phishing (0) when combined score >= 0.5.
+- Scores are not calibrated probabilities.
+- Both models received the same validation URLs in the same order.
+- No retraining or test-set evaluation performed.
+
+Hybrid validation results:
+- Accuracy: 0.8918.
+- Balanced accuracy: 0.7668.
+- Phishing precision: 0.7346.
+- Phishing recall: 0.5768.
+- Phishing F1: 0.6462.
+- Confusion matrix, order [phishing, benign]:
+  [[1946, 1428], [703, 15616]].
+
+Compared with CNN:
+- Higher accuracy, phishing precision, and slightly higher phishing F1.
+- Lower phishing recall and balanced accuracy.
+- 880 fewer benign false alarms, but 385 more missed phishing URLs.
+
+These are development validation results. CNN checkpoint selection
+used this validation split. Independent test evaluation remains pending.
+
+Configuration: models/deepurlbench_hybrid_v1.json
+Report: reports/deepurlbench_hybrid_validation_v1.json
+
+Next: Freeze the v1 models and decision rules, then evaluate all
+three on the reserved DeepURLBench test split without test-based tuning.
