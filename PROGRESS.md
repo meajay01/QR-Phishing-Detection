@@ -156,3 +156,39 @@ This creates a risk of learning collection/format shortcuts.
 - Investigate a complementary dataset with broader legitimate URL formats
 - Audit its provenance, labels, duplicates and collection bias
 - Keep the existing test set reserved
+## Step 19 — DeepURLBench inspection (in progress)
+
+- Installed and verified PyArrow 26.0.0.
+- Inspected 184 Parquet files across two subsets.
+- urls_without_dns: 22,192,924 rows.
+  - benign: 12,673,935
+  - phishing: 6,761,477
+  - malware: 2,757,512
+- urls_with_dns: 17,801,121 rows.
+  - benign: 11,681,662
+  - phishing: 4,622,850
+  - mal: 1,496,609
+- No missing URLs or labels found in either subset.
+- Selected urls_without_dns for further URL-only investigation.
+- Subsets have not been merged; overlap is not yet checked.
+- Malware rows will not automatically be relabelled as phishing.
+
+### Preliminary format audit
+
+Reproducible 1% random row sample, seed 42:
+- Benign: 126,517 sampled rows; zero unusable URLs.
+- Phishing: 67,553 sampled rows; zero unusable URLs.
+- HTTPS: benign 63.45%, phishing 53.94%.
+- www prefix: benign 31.06%, phishing 4.70%.
+- Other paths: benign 63.64%, phishing 48.59%.
+- Queries and slash-only paths: both classes displayed 0.00%.
+
+Benign formats are more varied than in the PhiUSIIL training data.
+This preliminary audit does not establish that the dataset is unbiased.
+Query/path representation needs investigation before dataset selection.
+
+Next:
+- Investigate URL representation and dataset preprocessing.
+- Check duplicates, conflicting labels, and domain overlap.
+- Prepare a manageable dataset and leakage-controlled splits.
+- Preserve existing baseline results and reserve test evaluation.
