@@ -348,3 +348,39 @@ Report: reports/deepurlbench_hybrid_validation_v1.json
 
 Next: Freeze the v1 models and decision rules, then evaluate all
 three on the reserved DeepURLBench test split without test-based tuning.
+## Step 23 — Frozen v1 test evaluation completed
+
+- Evaluated 36,754 reserved DeepURLBench test URLs.
+- Test labels: 20,564 phishing; 16,190 benign.
+- Verified saved model hashes and frozen hybrid settings.
+- Hybrid weights: RF=0.5, CNN=0.5; phishing threshold=0.5.
+- No test-based tuning performed.
+
+| Metric | RF | CNN | Hybrid |
+|---|---:|---:|---:|
+| Accuracy | 0.7948 | 0.8613 | 0.8809 |
+| Balanced accuracy | 0.8136 | 0.8665 | 0.8898 |
+| Phishing precision | 0.9677 | 0.9206 | 0.9671 |
+| Phishing recall | 0.6551 | 0.8230 | 0.8148 |
+| Phishing F1 | 0.7813 | 0.8691 | 0.8845 |
+
+Confusion matrices, order [phishing, benign]:
+- RF: [[13471, 7093], [450, 15740]].
+- CNN: [[16925, 3639], [1459, 14731]].
+- Hybrid: [[16756, 3808], [570, 15620]].
+
+Hybrid achieved the highest test accuracy, balanced accuracy and
+phishing F1 among these three fixed configurations.
+CNN had higher phishing recall; RF had fewer benign false alarms.
+
+Limitations:
+- Results apply to this sampled, filtered dataset and split.
+- Dataset representation and class-distribution limitations remain.
+- Scores are not calibrated safety probabilities.
+- The test set is now evaluated. Any future test-informed changes
+  require fresh held-out data for an independent final assessment.
+
+Report: reports/deepurlbench_test_v1.json
+Manifest: models/deepurlbench_test_manifest_v1.json
+
+Next: Integrate frozen hybrid inference with URL input and QR routing.

@@ -1,0 +1,156 @@
+{
+  "evaluation_split": "test",
+  "test_rows": 36754,
+  "test_file_sha256": "e94afed308abfcd10f84d9d1870104c1f24a56eb5c3a19ffe953101990b64ded",
+  "hybrid_configuration": {
+    "method": "Weighted average of phishing scores",
+    "rf_weight": 0.5,
+    "cnn_weight": 0.5,
+    "phishing_threshold": 0.5,
+    "decision_rule": "score >= threshold means phishing (0)",
+    "rf_model": "deepurlbench_random_forest_v1.joblib",
+    "cnn_model": "deepurlbench_char_cnn_v1.pt",
+    "rf_model_sha256": "692011699a63f60bfbc0a152e66e71bcd9d236d0de28aba470177578928ee433",
+    "cnn_model_sha256": "180c245946e853e141705bdcce3ac828b246c75c4f482b3579062108c3aaea08",
+    "weights_and_threshold": "Frozen from validation-stage hybrid v1",
+    "scores_calibrated": false
+  },
+  "comparison": {
+    "random_forest": {
+      "accuracy": 0.7947706372095554,
+      "balanced_accuracy": 0.8136409490778815,
+      "classification_report": {
+        "Phishing": {
+          "precision": 0.967674736010344,
+          "recall": 0.6550768333009143,
+          "f1-score": 0.781267217630854,
+          "support": 20564.0
+        },
+        "Benign": {
+          "precision": 0.6893531292427627,
+          "recall": 0.9722050648548487,
+          "f1-score": 0.8067037388206955,
+          "support": 16190.0
+        },
+        "accuracy": 0.7947706372095554,
+        "macro avg": {
+          "precision": 0.8285139326265534,
+          "recall": 0.8136409490778815,
+          "f1-score": 0.7939854782257747,
+          "support": 36754.0
+        },
+        "weighted avg": {
+          "precision": 0.8450751056689624,
+          "recall": 0.7947706372095554,
+          "f1-score": 0.7924719104007167,
+          "support": 36754.0
+        }
+      },
+      "confusion_matrix_label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          13471,
+          7093
+        ],
+        [
+          450,
+          15740
+        ]
+      ]
+    },
+    "character_cnn": {
+      "accuracy": 0.861294008815367,
+      "balanced_accuracy": 0.8664614540735689,
+      "classification_report": {
+        "Phishing": {
+          "precision": 0.9206375108790252,
+          "recall": 0.8230402645399728,
+          "f1-score": 0.8691075279860326,
+          "support": 20564.0
+        },
+        "Benign": {
+          "precision": 0.8019052803483941,
+          "recall": 0.9098826436071649,
+          "f1-score": 0.8524884259259259,
+          "support": 16190.0
+        },
+        "accuracy": 0.861294008815367,
+        "macro avg": {
+          "precision": 0.8612713956137097,
+          "recall": 0.8664614540735689,
+          "f1-score": 0.8607979769559793,
+          "support": 36754.0
+        },
+        "weighted avg": {
+          "precision": 0.8683364059029433,
+          "recall": 0.861294008815367,
+          "f1-score": 0.8617868754760166,
+          "support": 36754.0
+        }
+      },
+      "confusion_matrix_label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          16925,
+          3639
+        ],
+        [
+          1459,
+          14731
+        ]
+      ]
+    },
+    "hybrid": {
+      "accuracy": 0.8808837133373238,
+      "balanced_accuracy": 0.8898075506059571,
+      "classification_report": {
+        "Phishing": {
+          "precision": 0.9671014660048483,
+          "recall": 0.8148220190624392,
+          "f1-score": 0.8844550013196094,
+          "support": 20564.0
+        },
+        "Benign": {
+          "precision": 0.8039942351245625,
+          "recall": 0.964793082149475,
+          "f1-score": 0.8770846201358864,
+          "support": 16190.0
+        },
+        "accuracy": 0.8808837133373238,
+        "macro avg": {
+          "precision": 0.8855478505647054,
+          "recall": 0.8898075506059571,
+          "f1-score": 0.880769810727748,
+          "support": 36754.0
+        },
+        "weighted avg": {
+          "precision": 0.8952533387819113,
+          "recall": 0.8808837133373238,
+          "f1-score": 0.881208375881168,
+          "support": 36754.0
+        }
+      },
+      "confusion_matrix_label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          16756,
+          3808
+        ],
+        [
+          570,
+          15620
+        ]
+      ]
+    }
+  },
+  "test_evaluated": true
+}
