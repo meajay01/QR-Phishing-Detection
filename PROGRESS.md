@@ -384,3 +384,30 @@ Report: reports/deepurlbench_test_v1.json
 Manifest: models/deepurlbench_test_manifest_v1.json
 
 Next: Integrate frozen hybrid inference with URL input and QR routing.
+## Step 24 — Hybrid URL prediction and QR integration completed
+
+- Added reusable HybridPredictor with frozen model hash checks.
+- Preserved RF/CNN class mapping and feature order.
+- Applied frozen weights RF=0.5, CNN=0.5 and threshold=0.5.
+- Added HTTP/HTTPS input validation and invalid-port checks.
+- Reported CNN truncation and unknown-character counts.
+- Integrated Hybrid prediction into the URL branch of payment_scanner.py.
+- Added optional QR image path argument.
+- UPI branch extracts payment details without assessing recipient legitimacy.
+
+Verified:
+- Existing UPI QR decoding and payment-detail extraction.
+- Generated URL QR decoded to the exact original URL.
+- Direct URL and QR-based inference produced matching scores:
+  RF=0.2600, CNN=0.3689, Hybrid=0.3144.
+- Sample prediction: BENIGN.
+- One unknown character occurrence reported by CNN encoder.
+- No website visits or payment actions performed.
+
+Limitations:
+- Example checks verify integration, not detection accuracy.
+- Model predictions do not verify website safety.
+- Scores are not calibrated probabilities.
+- Unknown characters and truncation remain input coverage limitations.
+
+Next: Prepare evaluation demo, results summary and project documentation.
