@@ -192,3 +192,38 @@ Next:
 - Check duplicates, conflicting labels, and domain overlap.
 - Prepare a manageable dataset and leakage-controlled splits.
 - Preserve existing baseline results and reserve test evaluation.
+### Step 19 update — Sampling, cleaning and domain filtering
+
+- Created a reproducible 1% DeepURLBench candidate sample (seed 42).
+- Included only benign (1) and phishing (0); excluded malware.
+- Candidate rows: 194,070.
+- Exact URL duplicates within sample: 0.
+- Conflicting URL labels within sample: 0.
+- Preserved source and first_seen as metadata, not model features.
+- Made split_dataset.py import-safe using a main() guard.
+- Reused the original get_domain_group() function for overlap checks.
+
+Overlap with existing PhiUSIIL splits:
+- Train: 3,484 domains / 14,953 candidate rows.
+- Validation: 742 domains / 7,482 candidate rows.
+- Test: 763 domains / 2,119 candidate rows.
+
+Excluded all candidate rows on domains present in any PhiUSIIL split:
+- Excluded rows: 24,554.
+- Retained rows: 169,516.
+- Benign (1): 110,017.
+- Phishing (0): 59,499.
+- Retained domain groups: 115,548.
+- Domain overlap with existing PhiUSIIL splits: 0.
+
+Limitations:
+- Duplicate/conflict checks cover the selected sample only.
+- Query/path preprocessing remains unconfirmed.
+- Domain separation does not establish absence of dataset bias.
+- No new model training or test-set evaluation performed.
+
+Next: Create separate domain-disjoint train/validation/test splits
+for the retained DeepURLBench subset.
+
+Source: https://github.com/deepinstinct-algo/DeepURLBench
+License: CC BY-NC 4.0; retain attribution and noncommercial restrictions.

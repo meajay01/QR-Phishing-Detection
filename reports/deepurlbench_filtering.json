@@ -1,0 +1,11 @@
+{
+  "input_rows": 194070,
+  "excluded_rows_on_existing_phiusiil_domains": 24554,
+  "retained_rows": 169516,
+  "retained_domains": 115548,
+  "benign_1": 110017,
+  "phishing_0": 59499,
+  "domain_overlap_with_existing_phiusiil_splits": 0,
+  "policy": "Exclude domains present in any existing PhiUSIIL split",
+  "grouping": "Reuse split_dataset.get_domain_group"
+}

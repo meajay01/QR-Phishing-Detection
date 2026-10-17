@@ -1,0 +1,22 @@
+{
+  "scope": "Domain overlap only; no model evaluation",
+  "candidate_rows": 194070,
+  "candidate_domains": 120537,
+  "overlap_with_phiusiil": {
+    "train": {
+      "shared_domains": 3484,
+      "deepurlbench_rows_on_shared_domains": 14953
+    },
+    "validation": {
+      "shared_domains": 742,
+      "deepurlbench_rows_on_shared_domains": 7482
+    },
+    "test": {
+      "shared_domains": 763,
+      "deepurlbench_rows_on_shared_domains": 2119
+    }
+  },
+  "rows_on_existing_validation_or_test_domains": 9601,
+  "domains_absent_from_all_existing_splits": 115548,
+  "rows_on_those_new_domains": 169516
+}

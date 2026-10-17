@@ -1,0 +1,15 @@
+{
+  "scope": "Selected DeepURLBench candidate sample only",
+  "matching": "Exact URL string after stripping surrounding whitespace",
+  "input_rows": 194070,
+  "unique_url_strings": 194070,
+  "duplicate_rows_beyond_first": 0,
+  "conflicting_unique_urls": 0,
+  "rows_with_conflicting_urls": 0,
+  "clean_rows": 194070,
+  "benign_1": 126517,
+  "phishing_0": 67553,
+  "conflict_policy": "Exclude every URL with conflicting labels",
+  "duplicate_policy": "Keep first occurrence for consistent labels",
+  "timestamp_policy": "Keep retained row timestamp; not necessarily earliest"
+}
