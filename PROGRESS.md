@@ -279,3 +279,41 @@ No test-set model evaluation has been performed.
 Next:
 Develop a character-level URL deep-learning baseline using the
 same fixed DeepURLBench splits, then evaluate a hybrid approach.
+## Step 21 — Character-level CNN baseline completed
+
+- PyTorch: 2.14.1+cpu; training on CPU with 4 threads.
+- Vocabulary built from training URLs only.
+- Vocabulary size: 65, including PAD and UNK.
+- Maximum sequence length: 256; right padding; case preserved.
+- Truncated training URLs: 1,147 (approximately 1.01%).
+- Architecture: embedding, Conv1d, masked global max pooling,
+  dense layer, dropout, and two output logits.
+- Trainable parameters: 14,530.
+- Label mapping: phishing=0, benign=1.
+- Training rows: 113,069; validation rows: 19,693.
+- Adam learning rate: 0.001; batch size: 256.
+- Used class-weighted cross-entropy based on training counts.
+- Completed 10 epochs.
+- Best checkpoint: epoch 9, selected by validation balanced accuracy.
+
+Validation results:
+- Accuracy: 0.8667.
+- Balanced accuracy: 0.7969.
+- Phishing precision: 0.5956.
+- Phishing recall: 0.6909.
+- Phishing F1: 0.6397.
+- Confusion matrix, order [phishing, benign]:
+  [[2331, 1043], [1583, 14736]].
+
+Compared with the RF baseline on the same validation split:
+- Higher phishing recall and F1, but more benign false alarms.
+- Training policies differ: CNN uses class-weighted loss.
+- Validation was used for checkpoint selection; these are
+  development results, not independent final test results.
+- No test-set model evaluation performed.
+
+Saved model: models/deepurlbench_char_cnn_v1.pt
+Saved report: reports/deepurlbench_dl_validation_v1.json
+
+Next: Build and validate a hybrid RF + CNN score ensemble.
+Hybrid improvement is not guaranteed.
