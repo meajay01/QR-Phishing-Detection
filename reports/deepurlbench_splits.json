@@ -1,0 +1,37 @@
+{
+  "input": "deepurlbench_disjoint.csv",
+  "seed": 42,
+  "split_method": "Two-stage GroupShuffleSplit",
+  "target_domain_group_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "grouping": "split_dataset.get_domain_group",
+  "domain_overlaps": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "splits": {
+    "train": {
+      "rows": 113069,
+      "domains": 80883,
+      "benign_1": 77508,
+      "phishing_0": 35561
+    },
+    "validation": {
+      "rows": 19693,
+      "domains": 17332,
+      "benign_1": 16319,
+      "phishing_0": 3374
+    },
+    "test": {
+      "rows": 36754,
+      "domains": 17333,
+      "benign_1": 16190,
+      "phishing_0": 20564
+    }
+  },
+  "test_model_evaluation_performed": false
+}

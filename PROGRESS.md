@@ -227,3 +227,26 @@ for the retained DeepURLBench subset.
 
 Source: https://github.com/deepinstinct-algo/DeepURLBench
 License: CC BY-NC 4.0; retain attribution and noncommercial restrictions.
+### Step 19 completed — DeepURLBench splits and features
+
+Created separate domain-group splits using random_state=42:
+
+| Split | Rows | Domains | Benign (1) | Phishing (0) |
+|---|---:|---:|---:|---:|
+| Train | 113069 | 80883 | 77508 | 35561 |
+| Validation | 19693 | 17332 | 16319 | 3374 |
+| Test | 36754 | 17333 | 16190 | 20564 |
+
+- Domain overlap between every pair of splits: 0.
+- Generated 14 URL features using the existing extract_url_features().
+- Feature row counts match the corresponding URL splits.
+- source and first_seen are excluded from model features.
+- Existing PhiUSIIL datasets and features are preserved.
+- Class proportions differ substantially between splits.
+- Report phishing precision, recall, F1 and balanced accuracy
+  alongside accuracy during evaluation.
+- Dataset preprocessing/query-representation limitations remain.
+- No DeepURLBench model training or test evaluation performed yet.
+
+Next: Train a separate Random Forest baseline on DeepURLBench
+training features and evaluate on its validation split only.
