@@ -445,3 +445,35 @@ Next:
 - Check overlap with existing model datasets.
 - Obtain and verify benign financial/payment examples.
 - Define a common evaluation dataset before further training.
+
+
+
+### Financial-brand phishing candidates — cleaning and filtering
+
+- Consolidated 6,549 records into 5,144 unique URL strings.
+- Preserved brand, family, timestamps and source-member metadata.
+- Consolidated 1,405 duplicate rows.
+- 22 unique URLs had multiple family IDs.
+- 78 unique URLs had no family ID.
+
+Checked against all existing PhiUSIIL and DeepURLBench splits:
+- Exact URL matches: 7.
+- Exact URL matches labelled benign in existing splits: 0.
+- Candidate URLs on existing domains: 583.
+
+Excluded candidates on any existing split's domains:
+- Retained URLs: 4,561.
+- Retained domain groups: 1,279.
+- Domain overlap with existing splits: 0.
+
+Output: datasets/processed/phishpedia_financial_disjoint.csv
+
+Limitations:
+- This collection contains phishing candidates only.
+- Labels are historical and inherited from the source.
+- Financial-brand impersonation does not establish payment-page relevance.
+- Cross-source family overlap has not been checked.
+- No model evaluation or retraining performed.
+
+Next: Obtain and verify benign financial/payment URL candidates
+before defining the evaluation dataset.

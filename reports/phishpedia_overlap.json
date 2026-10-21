@@ -1,0 +1,50 @@
+{
+  "candidate_unique_urls": 5144,
+  "candidate_domain_groups": 1349,
+  "per_existing_split": {
+    "train.csv": {
+      "exact_url_matches": 7,
+      "shared_domain_groups": 47,
+      "candidate_urls_on_shared_domains": 454,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    },
+    "validation.csv": {
+      "exact_url_matches": 0,
+      "shared_domain_groups": 5,
+      "candidate_urls_on_shared_domains": 39,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    },
+    "test.csv": {
+      "exact_url_matches": 0,
+      "shared_domain_groups": 6,
+      "candidate_urls_on_shared_domains": 10,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    },
+    "deepurlbench_train.csv": {
+      "exact_url_matches": 0,
+      "shared_domain_groups": 10,
+      "candidate_urls_on_shared_domains": 38,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    },
+    "deepurlbench_validation.csv": {
+      "exact_url_matches": 0,
+      "shared_domain_groups": 0,
+      "candidate_urls_on_shared_domains": 0,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    },
+    "deepurlbench_test.csv": {
+      "exact_url_matches": 0,
+      "shared_domain_groups": 2,
+      "candidate_urls_on_shared_domains": 42,
+      "exact_urls_labelled_benign_in_existing_split": 0
+    }
+  },
+  "exact_url_matches_across_any_existing_split": 7,
+  "candidate_urls_on_any_existing_domain": 583,
+  "candidate_urls_on_new_domains": 4561,
+  "new_domain_groups": 1279,
+  "grouping": "Reuse split_dataset.get_domain_group",
+  "scope": "Overlap and label-disagreement audit only",
+  "family_overlap_across_sources_checked": false,
+  "model_evaluation_performed": false
+}

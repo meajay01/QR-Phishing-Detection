@@ -1,0 +1,19 @@
+{
+  "input_rows": 6549,
+  "unique_urls": 5144,
+  "duplicate_rows_consolidated": 1405,
+  "unique_urls_by_brand_nonexclusive": {
+    "Bank of America": 626,
+    "Chase Personal Banking": 1018,
+    "PayPal Inc.": 3500
+  },
+  "urls_with_multiple_brands": 0,
+  "urls_with_multiple_family_ids": 22,
+  "urls_without_any_family_id": 78,
+  "urls_with_at_least_one_missing_family_record": 102,
+  "matching": "Exact URL after stripping surrounding whitespace",
+  "metadata_policy": "Preserve distinct values as JSON arrays",
+  "original_candidate_csv_preserved": true,
+  "cross_dataset_overlap_checked": false,
+  "scope": "Historical financial-brand phishing candidates only"
+}

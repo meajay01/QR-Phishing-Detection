@@ -1,0 +1,12 @@
+{
+  "input_unique_urls": 5144,
+  "excluded_urls_on_existing_domains": 583,
+  "retained_urls": 4561,
+  "retained_domains": 1279,
+  "domain_overlap_with_existing_splits": 0,
+  "metadata_preserved": true,
+  "scope": "Historical financial-brand phishing candidates only",
+  "benign_examples_included": false,
+  "cross_source_family_overlap_checked": false,
+  "model_evaluation_performed": false
+}
