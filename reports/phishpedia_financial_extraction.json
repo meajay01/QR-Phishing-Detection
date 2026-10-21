@@ -1,0 +1,31 @@
+{
+  "source_page": "https://sites.google.com/view/phishpedia-site/home",
+  "archive_name": "Sampled_phish_5brand.zip",
+  "archive_sha256": "3a1da98ca0e1b5748afb31fb962dc823a06e5552e54e941c6a74bc90bad06af6",
+  "extracted_at_utc": "2026-10-21T17:40:36.897225+00:00",
+  "metadata_files_seen": 15238,
+  "financial_records": 6549,
+  "records_by_brand": {
+    "Bank of America": 653,
+    "Chase Personal Banking": 1085,
+    "PayPal Inc.": 4811
+  },
+  "unique_url_strings": 5144,
+  "duplicate_rows_beyond_first": 1405,
+  "missing_family_id": 102,
+  "missing_observed_at": 0,
+  "encoding_fallbacks": [
+    {
+      "member": "PayPal Inc.+2019-08-01-12`55`57/info.txt",
+      "encoding": "cp1252",
+      "reason": "UTF-8 decoding failed; manually inspected"
+    }
+  ],
+  "metadata_error_count": 0,
+  "metadata_errors": [],
+  "label_basis": "Inherited from source phishing collection",
+  "scope": "Historical financial-brand phishing candidates; not UPI",
+  "live_urls_visited": false,
+  "duplicates_removed": false,
+  "cross_dataset_overlap_checked": false
+}

@@ -411,3 +411,37 @@ Limitations:
 - Unknown characters and truncation remain input coverage limitations.
 
 Next: Prepare evaluation demo, results summary and project documentation.
+
+
+
+## Payment-focused dataset investigation — in progress
+
+- PhishTank download was rate-limited; new-user registration unavailable.
+- Inspected the Phishpedia five-brand archive without extracting
+  or executing its webpage content.
+- Read only info.txt metadata for financial-brand candidates.
+- Extracted 6,549 records:
+  - PayPal Inc.: 4,811
+  - Chase Personal Banking: 1,085
+  - Bank of America: 653
+- Unique URL strings: 5,144.
+- Duplicate rows beyond first: 1,405; currently preserved.
+- Missing family IDs: 102 records.
+- Missing observation timestamps: 0.
+- Metadata parsing errors: 0.
+- Used a documented cp1252 fallback for one manually inspected
+  metadata member; other members retain UTF-8 validation.
+- Preserved source member, brand, observation time and family ID.
+- Recorded the source archive SHA-256 hash.
+- No dataset URLs were visited by the extraction scripts.
+
+Scope:
+Historical financial-brand phishing candidates, not a verified
+UPI-fraud dataset. Payment-page relevance still requires assessment.
+Labels are inherited from the source phishing collection.
+
+Next:
+- Deduplicate while preserving source/family metadata.
+- Check overlap with existing model datasets.
+- Obtain and verify benign financial/payment examples.
+- Define a common evaluation dataset before further training.
