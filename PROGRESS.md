@@ -513,3 +513,26 @@ before defining the evaluation dataset.
   independent evaluation set.
 - Next: obtain independently sourced, verified benign financial/payment
   examples and check overlap before evaluating false positives.
+
+
+## Official banking URL pilot
+
+- Screened 12 directory-listed bank domains against all six existing splits.
+- Federal Bank overlapped with PhiUSIIL validation; 11 domains had no
+  overlap in the initial check.
+- Existing domain extractor groups new bank.in addresses under bank.in.
+  Original splits and grouping configuration were preserved.
+- Checked known old/new aliases for CSB Bank and City Union Bank:
+  zero matches across all six splits. No existing bank.in-group rows.
+- Created a two-URL pilot using official banking-link evidence.
+- Frozen RF and Hybrid models classified both URLs as benign: 0/2
+  pilot false alarms each.
+- Frozen CNN classified both URLs as phishing: 2/2 pilot false alarms.
+- City Union Bank hybrid phishing score: 0.4906, near the fixed 0.5 threshold.
+- Neither input was truncated. CNN unknown-character counts: CSB 0,
+  City Union Bank 1. These observations do not establish error causes.
+- Two manually selected URLs are insufficient for a representative
+  false-positive-rate estimate or final model selection.
+- No thresholds changed, models retrained, or banking sessions accessed.
+- Next: expand the officially sourced benign pilot using a collection
+  rule fixed before inspecting additional model predictions.

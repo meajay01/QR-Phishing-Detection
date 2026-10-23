@@ -1,0 +1,87 @@
+{
+  "scope": "Two-organization benign banking pilot",
+  "input_sha256": "47951ae621d56844e41657609dc9ba9f23bdfad55109669d3e4e3d81a65c42d5",
+  "rows": 2,
+  "hybrid_config_sha256": "5ce1728f3f6a9293880dd53e2c43c09bec2f0f7d7ca5c52d22d3e04252a3cca3",
+  "frozen_settings": {
+    "method": "Weighted average of phishing scores",
+    "rf_weight": 0.5,
+    "cnn_weight": 0.5,
+    "phishing_threshold": 0.5,
+    "decision_rule": "score >= threshold means phishing (0)",
+    "rf_model": "deepurlbench_random_forest_v1.joblib",
+    "cnn_model": "deepurlbench_char_cnn_v1.pt",
+    "rf_model_sha256": "692011699a63f60bfbc0a152e66e71bcd9d236d0de28aba470177578928ee433",
+    "cnn_model_sha256": "180c245946e853e141705bdcce3ac828b246c75c4f482b3579062108c3aaea08",
+    "weights_and_threshold": "Fixed before this hybrid evaluation",
+    "scores_calibrated": false
+  },
+  "standalone_phishing_threshold": 0.5,
+  "false_alarm_counts": {
+    "random_forest": 0,
+    "character_cnn": 2,
+    "hybrid": 0
+  },
+  "results": [
+    {
+      "source_record": {
+        "url": "https://netbanking.csb.bank.in/",
+        "label": "1",
+        "organization": "CSB Bank",
+        "page_type": "retail_banking_entry",
+        "evidence_url": "https://www.csb.bank.in/net-banking",
+        "evidence_checked_on": "2026-10-23",
+        "label_basis": "Official bank page explicitly links this banking URL",
+        "verification_limit": "JavaScript application; authenticated flow not inspected",
+        "known_alias_overlap": "0",
+        "scope": "small_manual_pilot"
+      },
+      "predictions": {
+        "random_forest": "benign",
+        "character_cnn": "phishing",
+        "hybrid": "benign"
+      },
+      "scores": {
+        "random_forest": 0.075230036203491,
+        "character_cnn": 0.5710220336914062,
+        "hybrid": 0.3231260349474486
+      },
+      "cnn_truncated": false,
+      "cnn_unknown_characters": 0
+    },
+    {
+      "source_record": {
+        "url": "https://online.cub.bank.in/RetailBanking/",
+        "label": "1",
+        "organization": "City Union Bank",
+        "page_type": "retail_banking_entry",
+        "evidence_url": "https://www.cityunionbank.com/",
+        "evidence_checked_on": "2026-10-23",
+        "label_basis": "Official bank link redirects to this banking URL",
+        "verification_limit": "Authenticated flow not inspected",
+        "known_alias_overlap": "0",
+        "scope": "small_manual_pilot"
+      },
+      "predictions": {
+        "random_forest": "benign",
+        "character_cnn": "phishing",
+        "hybrid": "benign"
+      },
+      "scores": {
+        "random_forest": 0.26122713082093674,
+        "character_cnn": 0.7200155854225159,
+        "hybrid": 0.4906213581217263
+      },
+      "cnn_truncated": false,
+      "cnn_unknown_characters": 1
+    }
+  ],
+  "limitations": [
+    "Only two manually selected URLs; not a representative benchmark.",
+    "Benign labels are based on official banking-link evidence.",
+    "Known-alias overlap was checked separately; aliases are not exhaustive.",
+    "No authenticated banking flow or recipient legitimacy was assessed.",
+    "No model retraining or threshold tuning performed.",
+    "Do not combine this pilot with the historical phishing set to claim representative overall accuracy."
+  ]
+}
