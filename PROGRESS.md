@@ -490,3 +490,26 @@ before defining the evaluation dataset.
 - All rows originate from training; independent-test eligibility is zero. Original frozen datasets, models, and test metrics are unchanged.
 - Next: obtain independently sourced benign financial/payment URLs with provenance and domain-overlap checks; do not claim a balanced payment benchmark or UPI fraud detector from this screening.
 
+
+
+
+## External financial-brand phishing evaluation
+
+- Evaluated 4,561 historical Phishpedia financial-brand phishing URLs.
+- Domain overlap with all six existing dataset splits: zero.
+- Frozen model hashes and hybrid settings verified before inference.
+- Random Forest: 1,688 detected, 2,873 missed; phishing recall 37.01%.
+- Character CNN: 3,559 detected, 1,002 missed; phishing recall 78.03%.
+- Hybrid: 3,451 detected, 1,110 missed; phishing recall 75.66%.
+- CNN detected 108 more phishing URLs than the hybrid on this collection.
+- CNN inputs truncated: 144; inputs containing unknown characters: 2,756.
+- No benign examples: false-positive rate and two-class performance
+  cannot be established from this evaluation.
+- Labels are inherited from the historical source. Cross-source
+  campaign/family independence has not been verified.
+- No websites visited, models retrained, or thresholds tuned.
+- This does not evaluate UPI recipient legitimacy.
+- These results are now observed; future tuning requires a fresh
+  independent evaluation set.
+- Next: obtain independently sourced, verified benign financial/payment
+  examples and check overlap before evaluating false positives.

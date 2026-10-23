@@ -1,0 +1,61 @@
+{
+  "scope": "Historical financial-brand phishing-only evaluation",
+  "source_labels": "Inherited from Phishpedia",
+  "input_sha256": "cdc67812dd4b4cb7296cb3c0071d995016e81d76eab9ef5a6709743d071cd888",
+  "rows": 4561,
+  "domain_groups": 1279,
+  "existing_split_sha256": {
+    "train.csv": "342dffffd30d467d7205be008ac54927f4c8f8f44c4a57199320c53d6af8b8f4",
+    "validation.csv": "58531752b3ce1dc5cedd3f5003f517c7e50dd30127db23e91fcb424d05d4ac51",
+    "test.csv": "15c69a15a9ca98d2e6df5acd71084650beb1934110ccbc85b10861c4e8efddef",
+    "deepurlbench_train.csv": "eacb55a43693533767f331b91cddba4578503c0586a6832ca2073d2f70ac93a2",
+    "deepurlbench_validation.csv": "3d33765567b1009fbbf73c1cfc19a38b5452c2aaaede14da5efb99dfa08d2c99",
+    "deepurlbench_test.csv": "e94afed308abfcd10f84d9d1870104c1f24a56eb5c3a19ffe953101990b64ded"
+  },
+  "domain_overlap_with_existing_splits": 0,
+  "cross_source_family_overlap_checked": false,
+  "hybrid_config_sha256": "5ce1728f3f6a9293880dd53e2c43c09bec2f0f7d7ca5c52d22d3e04252a3cca3",
+  "frozen_settings": {
+    "method": "Weighted average of phishing scores",
+    "rf_weight": 0.5,
+    "cnn_weight": 0.5,
+    "phishing_threshold": 0.5,
+    "decision_rule": "score >= threshold means phishing (0)",
+    "rf_model": "deepurlbench_random_forest_v1.joblib",
+    "cnn_model": "deepurlbench_char_cnn_v1.pt",
+    "rf_model_sha256": "692011699a63f60bfbc0a152e66e71bcd9d236d0de28aba470177578928ee433",
+    "cnn_model_sha256": "180c245946e853e141705bdcce3ac828b246c75c4f482b3579062108c3aaea08",
+    "weights_and_threshold": "Fixed before this hybrid evaluation",
+    "scores_calibrated": false
+  },
+  "standalone_phishing_threshold": 0.5,
+  "results": {
+    "random_forest": {
+      "phishing_detected": 1688,
+      "phishing_missed": 2873,
+      "phishing_recall": 0.3700942775707082
+    },
+    "character_cnn": {
+      "phishing_detected": 3559,
+      "phishing_missed": 1002,
+      "phishing_recall": 0.7803113352335014
+    },
+    "hybrid": {
+      "phishing_detected": 3451,
+      "phishing_missed": 1110,
+      "phishing_recall": 0.7566323174742381
+    }
+  },
+  "cnn_truncated_rows": 144,
+  "cnn_rows_with_unknown_characters": 2756,
+  "cnn_unknown_characters_total": 10005,
+  "inference_seconds": 133.7863979000831,
+  "limitations": [
+    "No benign examples; false-positive rate is unavailable.",
+    "Does not establish two-class payment detection performance.",
+    "Historical financial-brand impersonation URLs; not necessarily payment pages.",
+    "Domain separation does not establish campaign/family independence.",
+    "This is not a UPI recipient fraud evaluation.",
+    "Do not tune these models using these evaluation results."
+  ]
+}
