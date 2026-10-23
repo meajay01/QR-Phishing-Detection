@@ -1,0 +1,62 @@
+{
+  "scope": "Complete offline screening; selected-domain evidence checks only",
+  "review_date": "2026-10-23",
+  "input_sha256": "0cf2443e61f096fb981f70f4b1ef6364e4174bed6a89199f3c2be18e19eee1a8",
+  "input_rows": 416,
+  "unique_urls": 416,
+  "domain_groups": 361,
+  "source_labels": {
+    "1": 416
+  },
+  "source_splits": {
+    "deepurlbench_train": 416
+  },
+  "source_first_seen_min": "2012-03-21T09:27:30",
+  "source_first_seen_max": "2023-03-06T10:05:34",
+  "schemes": {
+    "http": 149,
+    "https": 267
+  },
+  "rows_with_query_string": 0,
+  "domains_with_recorded_evidence": 10,
+  "rows_with_recorded_domain_evidence": 18,
+  "domain_evidence_status_rows": {
+    "unverified": 398,
+    "outside_payment_scope_evidence": 5,
+    "payment_asset_domain_evidence": 2,
+    "payment_platform_evidence": 2,
+    "bank_domain_evidence": 7,
+    "payment_platform_recipient_unverified": 2
+  },
+  "triage_decision_rows": {
+    "hold_for_url_and_scope_verification": 378,
+    "exclude_from_strict_payment_login_page_subset": 26,
+    "hold_for_label_investigation": 12
+  },
+  "flags_nonexclusive": {
+    "root_url_purpose_unknown": 155,
+    "tracking_or_subscription_path_hint": 14,
+    "session_identifier_in_path": 6,
+    "static_asset_path": 12,
+    "brand_like_naming_requires_investigation": 12,
+    "shared_platform_tenant_unverified": 10,
+    "document_or_archive_path": 9,
+    "informational_or_employment_path_hint": 13,
+    "payment_recipient_unverified": 2,
+    "incidental_stripe_substring_match": 1,
+    "email_like_value_in_path": 2
+  },
+  "new_verified_benign_url_labels": 0,
+  "independent_test_eligible_rows": 0,
+  "original_columns_preserved": true,
+  "model_evaluation_performed": false,
+  "limitations": [
+    "Keyword-selected training subset: selection bias and no independent test eligibility.",
+    "No automatic label changes. Suspicious naming does not prove phishing.",
+    "Current domain evidence does not establish historical URL safety, content, or recipient honesty.",
+    "All 416 rows screened structurally; only 10 selected domains have external evidence.",
+    "Lexical flags infer possible page purpose and are not content verification.",
+    "Not a UPI fraud dataset; no balanced payment benchmark is established.",
+    "Do not remove rows from frozen benchmarks or retrain based on this screening alone."
+  ]
+}

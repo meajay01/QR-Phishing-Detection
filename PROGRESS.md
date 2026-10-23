@@ -477,3 +477,16 @@ Limitations:
 
 Next: Obtain and verify benign financial/payment URL candidates
 before defining the evaluation dataset.
+## Financial benign candidate discovery and screening — 2026-10-23
+
+- Phishpedia benign archive download deferred because of its approximately 20 GB size and unavailable archive preview.
+- Selected 416 keyword-matching URLs across 361 domain groups from 77,508 benign-labelled DeepURLBench training rows; no parsing errors.
+- Moved GroupShuffleSplit import inside split_dataset.main so domain grouping can be reused without loading scikit-learn.
+- Reinstalled the recorded NumPy version 2.5.4 after a DLL import failure. NumPy/scikit-learn imports and array sum check passed.
+- Hybrid smoke test on the same example URL matched prior scores: RF 0.2600, CNN 0.3689, hybrid 0.3144. This is an inference check, not a new evaluation.
+- Screened all 416 uploaded rows offline. Preserved original labels and columns. Recorded selected-domain evidence for 10 domains / 18 rows; 398 rows have no independent domain evidence recorded.
+- Scope triage: 26 rows excluded from a strict payment/login webpage subset; 12 held for naming-related label investigation; 378 held for URL/scope verification. No row has a newly verified benign URL label.
+- Source first_seen range: 2012-03-21 to 2023-03-06. No query strings in this subset. Current domain identity does not establish historical safety or recipient legitimacy.
+- All rows originate from training; independent-test eligibility is zero. Original frozen datasets, models, and test metrics are unchanged.
+- Next: obtain independently sourced benign financial/payment URLs with provenance and domain-overlap checks; do not claim a balanced payment benchmark or UPI fraud detector from this screening.
+

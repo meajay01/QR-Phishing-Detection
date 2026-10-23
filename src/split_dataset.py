@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import tldextract
-from sklearn.model_selection import GroupShuffleSplit
+
 
 
 project_root = Path(__file__).resolve().parents[1]
@@ -44,6 +44,8 @@ def get_domain_group(url):
     return parts.top_domain_under_public_suffix or host
 
 def main():
+
+    from sklearn.model_selection import GroupShuffleSplit
     with (data_folder / "phishing_urls.csv").open(
         encoding="utf-8", newline=""
     ) as file:
