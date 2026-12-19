@@ -1,0 +1,13 @@
+{
+  "method": "Weighted average of phishing scores",
+  "rf_weight": 0.5,
+  "cnn_weight": 0.5,
+  "phishing_threshold": 0.5,
+  "decision_rule": "score >= threshold means phishing (0)",
+  "rf_model": "deepurlbench_random_forest_v1.joblib",
+  "cnn_model": "deepurlbench_char_cnn_v1.pt",
+  "rf_model_sha256": "692011699a63f60bfbc0a152e66e71bcd9d236d0de28aba470177578928ee433",
+  "cnn_model_sha256": "180c245946e853e141705bdcce3ac828b246c75c4f482b3579062108c3aaea08",
+  "weights_and_threshold": "Fixed before this hybrid evaluation",
+  "scores_calibrated": false
+}
